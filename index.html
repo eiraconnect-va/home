@@ -1,0 +1,372 @@
+<!-- Glavni HTML dokument za Eira Portfolio Web Stranicu (Lucija Žgela) -->
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eira | Digitalni Marketing & Virtualna Asistencija</title>
+    
+    <!-- DODAN NOVI FAVICON -->
+    <!-- Koristimo SVG Data URI za ikonu oblaka/digitalno poslovanje, što je pouzdanije od vanjskih slika. -->
+    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+    
+    <!-- Učitavanje Tailwind CSS-a -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* KLJUČNO ZA GLATKO SCROLLANJE: Omogućuje glatko scrollanje na klik linka */
+            scroll-behavior: smooth; 
+            background-color: #f8fafc; /* Tailwind slate-50 */
+        }
+        /* Custom styles za glatko scrollanje na fiksnom headeru */
+        section {
+            /* KLJUČNO ZA FIKSNI HEADER: Dodajemo padding na vrhu sekcija kako fiksni header ne bi prekrio naslov */
+            scroll-margin-top: 80px; 
+        }
+
+        /* DEFINIRANJE GRADIENTA ZA BIJELE SEKCIJE */
+        .white-to-light-cyan-gradient {
+            background: linear-gradient(to bottom, #FFFFFF 0%, #e8f8ff 100%);
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <!-- Header i Navigacija -->
+    <header class="bg-white/90 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            
+            <!-- LIJEVI DIO: Gumb Kontakt (Zamjenjuje Logo) -->
+            <!-- LINK NA #kontakt (Gumb) -->
+            <a href="#kontakt" class="px-4 py-2 bg-indigo-50 text-indigo-600 border border-indigo-300 rounded-full hover:bg-indigo-100 transition duration-150 shadow-sm font-semibold">
+                Kontakt
+            </a>
+            
+            <!-- DESNI DIO: Desktop Navigacija: ISPRAVNI HREF ATRIBUTI ZA SCROLLANJE -->
+            <!-- Navigacijski linkovi se pomiču na desnu stranu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <!-- LINK NA #usluge -->
+                <a href="#usluge" class="text-slate-600 hover:text-indigo-600 transition duration-150 font-medium">Usluge</a>
+                <!-- LINK NA #portfolio -->
+                <a href="#portfolio" class="text-slate-600 hover:text-indigo-600 transition duration-150 font-medium">Portfolio</a>
+                <!-- LINK NA #o-meni -->
+                <a href="#o-meni" class="text-slate-600 hover:text-indigo-600 transition duration-150 font-medium">O Meni</a>
+                <!-- LINK NA #cijene -->
+                <a href="#cijene" class="text-slate-600 hover:text-indigo-600 transition duration-150 font-medium">Cijene</a>
+            </div>
+
+            <!-- Hamburger Icon za Mobilnu Navigaciju (za demonstraciju) -->
+            <!-- Mobilna navigacija je malo kompleksnija za ovu izmjenu, prilagođavamo je: -->
+            <button class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition duration-150" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobilna Navigacija (Skrivena po defaultu) - ISPRAVNI HREF ATRIBUTI ZA SCROLLANJE -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 px-4 bg-white shadow-lg border-t border-slate-100">
+            <div class="flex flex-col space-y-2">
+                <!-- Mobilni gumb Kontakt NE treba ponavljati jer je već na lijevoj strani headera -->
+                <a href="#usluge" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Usluge</a>
+                <a href="#portfolio" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Portfolio</a>
+                <a href="#o-meni" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">O Meni</a>
+                <a href="#cijene" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Cijene</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Početna Sekcija / Hero -->
+    <!-- ID sekcije: #pocetna (koristi se za navigacijske svrhe) -->
+    <!-- Ostavljamo bg-slate-50 za Hero sekciju radi kontrasta s footerom/kontakt sekcijom -->
+    <section id="pocetna" class="pt-20 pb-24 sm:pt-32 sm:pb-[35rem] bg-slate-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-20 relative">
+            <p class="text-indigo-600 font-semibold uppercase tracking-wider mb-4">Lucija Žgela</p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                Digitalni Marketing &amp; Virtualna Asistencija
+            </h1>
+            <p class="mt-6 text-xl text-slate-600 max-w-4xl mx-auto">
+                Podrška za <span class="font-bold text-indigo-700">solopoduzetnike i startup timove</span> – od izrade sadržaja i vođenja društvenih mreža do operativne podrške.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#usluge" class="inline-block px-8 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition duration-150 transform hover:scale-105">
+                    Istraži Usluge
+                </a>
+                <a href="#kontakt" class="inline-block px-8 py-3 bg-white text-indigo-600 font-semibold rounded-full shadow-lg border border-indigo-600 hover:bg-indigo-50 transition duration-150 transform hover:scale-105">
+                    Kontaktiraj Me
+                </a>
+            </div>
+        </div>
+
+        <!-- NOVI KONTEJNER ZA SLIKE - Prikazuje se samo na velikim ekranima (lg:) -->
+        <div class="hidden lg:block">
+            <!-- Lijeva Slika (Nagnuta -6 stupnjeva) -->
+            <div class="absolute left-0 top-[30rem] w-[300px] xl:w-[400px] h-[350px] z-10 transform -rotate-6 ml-24">
+                <iframe
+                    class="w-full h-full rounded-2xl shadow-2xl border-4 border-white"
+                    src="https://drive.google.com/file/d/1NCroUwrY79IBAvML2KoKt2CSDToAPZs6/preview"
+                    frameborder="0"
+                    allowfullscreen
+                    title="Slika Digitalni Marketing"
+                ></iframe>
+            </div>
+            <!-- Desna Slika (Nagnuta +6 stupnjeva) -->
+            <div class="absolute right-0 top-[30rem] w-[300px] xl:w-[400px] h-[350px] z-10 transform rotate-6 mr-24">
+                <iframe
+                    class="w-full h-full rounded-2xl shadow-2xl border-4 border-white"
+                    src="https://drive.google.com/file/d/118N46a1J88MN3GdW_eeiR51UO0VEa1W3/preview"
+                    frameborder="0"
+                    allowfullscreen
+                    title="Slika Virtualna Asistencija"
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Sekcija Usluga -->
+    <!-- ID sekcije: #usluge -->
+    <!-- PRIMJENA NOVOG GRADIENTA -->
+    <section id="usluge" class="py-20 sm:py-28 white-to-light-cyan-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-slate-900 text-center">Moje Usluge</h2>
+            <p class="mt-4 text-xl text-slate-600 text-center max-w-3xl mx-auto">Pomažem ti da tvoj brend raste kroz fokusirane digitalne strategije i pouzdanu asistenciju.</p>
+
+            <div class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- KARTICA 1: Digitalni Marketing -->
+                <div class="bg-indigo-50 rounded-2xl p-8 shadow-xl border-t-4 border-indigo-600">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-4xl text-indigo-600">🚀</span>
+                        <h3 class="text-2xl font-bold text-indigo-800">Digitalni Marketing</h3>
+                    </div>
+                    <p class="mt-4 text-slate-700">Fokus na rast i online prisutnost vašeg brenda na ključnim digitalnim kanalima.</p>
+                    <ul class="mt-6 space-y-4 text-slate-600 list-disc list-inside">
+                        <li>
+                            <span class="font-semibold text-slate-800">Izrada Sadržaja:</span> Pisani, vizualni i video sadržaj za sve online platforme.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-slate-800">Upravljanje Društvenim Mrežama:</span> Vođenje profila (LinkedIn, Instagram, Facebook, TikTok).
+                        </li>
+                        <li>
+                            <span class="font-semibold text-slate-800">Lead Generation & Outreach:</span> Pronalaženje i kontaktiranje potencijalnih klijenata putem društvenih mreža, e-maila ili telefonom.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- KARTICA 2: Virtualna Asistencija -->
+                <div class="bg-green-50 rounded-2xl p-8 shadow-xl border-t-4 border-green-600">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-4xl text-green-600">💻</span>
+                        <h3 class="text-2xl font-bold text-green-800">Virtualna Asistencija</h3>
+                    </div>
+                    <p class="mt-4 text-slate-700">Operativna i administrativna podrška za učinkovitije poslovanje vašeg tima.</p>
+                    <ul class="mt-6 space-y-4 text-slate-600 list-disc list-inside">
+                        <li>
+                            <span class="font-semibold text-slate-800">Online Istraživanja:</span> Prikupljanje podataka i analiza tržišta.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-slate-800">Izrada Baza Podataka:</span> Organizacija kontakata i poslovnih informacija.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-slate-800">Uređivanje Dokumenata:</span> Formatiranje prezentacija (npr. pitch deck), dokumenata i izvješća.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-slate-800">Ostali Zadaci:</span> Svi administrativni zadaci po dogovoru.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- 3. Portfolio Sekcija s ugrađenim slikama/videima -->
+    <!-- ID sekcije: #portfolio -->
+    <!-- Ostavljamo bg-slate-50 radi kontrasta s novim gradientom -->
+    <section id="portfolio" class="py-20 sm:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-slate-900 text-center">Portfolio &amp; Primjeri Radova</h2>
+            <p class="mt-4 text-xl text-slate-600 text-center max-w-3xl mx-auto">Pogledajte neke od mojih specifičnih prošlih projekata i radova.</p>
+
+            <!-- RED 1: DVA VIDEO EMBED-a -->
+            <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden p-4 border border-slate-200">
+                    <h4 class="text-lg font-bold text-indigo-700 mb-3">Video: Digitalis Marketing Projekt</h4>
+                    <div class="relative w-full" style="padding-top: 56.25%;"> 
+                        <iframe
+                            class="absolute top-0 left-0 w-full h-full rounded-lg shadow-md"
+                            src="https://drive.google.com/file/d/182D60bQS39hKnsblPtre26ONNs1G22fE/preview"
+                            frameborder="0"
+                            allow="autoplay; clipboard-write; encrypted-in-media; picture-in-picture"
+                            allowfullscreen
+                            title="Digitalis Marketing Video"
+                        ></iframe>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-500">Video prezentacija specifičnog projekta digitalnog marketinga.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden p-4 border border-slate-200">
+                    <h4 class="text-lg font-bold text-indigo-700 mb-3">Video: Dijana Makeup & Photography Suradnja</h4>
+                    <div class="relative w-full" style="padding-top: 56.25%;"> 
+                        <iframe
+                            class="absolute top-0 left-0 w-full h-full rounded-lg shadow-md"
+                            src="https://drive.google.com/file/d/1dfxv4P-kwVTDN1Dpr_OGMsDRvGHfQoMz/preview"
+                            frameborder="0"
+                            allow="autoplay; clipboard-write; encrypted-in-media; picture-in-picture"
+                            allowfullscreen
+                            title="Dijana Makeup Video"
+                        ></iframe>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-500">Primjer suradnje u području virtualne asistencije i promocije.</p>
+                </div>
+
+            </div>
+
+            <!-- RED 2: ČETIRI SLIKE UGAĐENE PUTEM IFRAMEA (Povećan red iz 2 na 4 kolone za desktop) -->
+            <!-- Grid 4 kolone na desktopu, 1 na mobilnom -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                
+                <!-- Slika 1: Dijana Makeup & Photography (Recenzije) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden p-3 border border-slate-200">
+                    <div class="relative w-full h-80 overflow-hidden rounded-lg shadow-md"> 
+                         <iframe
+                            class="absolute top-0 left-0 w-full h-full"
+                            src="https://drive.google.com/file/d/1flWJAYPU9m7_31dHWPtnKTtfPh3fOud6/preview"
+                            frameborder="0"
+                            allowfullscreen
+                            title="Instagram Sadržaj Dijana Makeup & Photography"
+                        ></iframe>
+                    </div>
+                </div>
+                
+                <!-- Slika 2: LinkedIn & B2B Content: Biztique (Testimonial) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden p-3 border border-slate-200">
+                    <div class="relative w-full h-80 overflow-hidden rounded-lg shadow-md"> 
+                        <iframe
+                            class="absolute top-0 left-0 w-full h-full"
+                            src="https://drive.google.com/file/d/1QnLKOmxqH1zAZOgUF8E_GU4143hFsRIA/preview"
+                            frameborder="0"
+                            allowfullscreen
+                            title="LinkedIn & B2B Content Biztique"
+                        ></iframe>
+                    </div>
+                </div>
+
+                <!-- Slika 3 (AŽURIRANA - putem Drive iFrame) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden p-3 border border-slate-200">
+                    <div class="relative w-full h-80 overflow-hidden rounded-lg shadow-md"> 
+                        <iframe
+                            class="absolute top-0 left-0 w-full h-full"
+                            src="https://drive.google.com/file/d/1pW1xpoFv9OOjiGW74Ixag7sSefNtD2fH/preview"
+                            frameborder="0"
+                            allowfullscreen
+                            title="Digitalis Content Image 1 (New)"
+                        ></iframe>
+                    </div>
+                </div>
+
+                <!-- Slika 4 (Digitalis Content 2) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden p-3 border border-slate-200">
+                    <div class="relative w-full h-80 overflow-hidden rounded-lg shadow-md"> 
+                        <iframe
+                            class="absolute top-0 left-0 w-full h-full"
+                            src="https://drive.google.com/file/d/1ltYSOQTPYnGb9zGLAk4yf3mQ1R-BK0oT/preview"
+                            frameborder="0"
+                            allowfullscreen
+                            title="Digitalis Content Image 2"
+                        ></iframe>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Ažuriran tekst ispod slika -->
+            <p class="mt-8 text-center text-sm text-slate-500 max-w-3xl mx-auto">
+                Na slikama prikazani primjeri strategije vođenja društvenih mreža, dizajna za društvene mreže, izrade reelsa te recenzija i testimoniala klijenata Eire.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- 4. O Meni / Kontakt Info Sekcija -->
+    <!-- ID sekcije: #o-meni -->
+    <!-- PRIMJENA NOVOG GRADIENTA -->
+    <section id="o-meni" class="py-20 sm:py-28 white-to-light-cyan-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-slate-900 text-center">O Meni & Povezivanje</h2>
+            <div class="mt-10 max-w-3xl mx-auto text-center text-lg text-slate-700 space-y-6">
+                <p>
+                    Bok! Ja sam Lucija Žgela i bavim se <span class="font-semibold text-indigo-600">digitalnim marketingom</span> s naglaskom na rad sa solopoduzetnicima i startup timovima. Moj cilj je pomoći vam u izgradnji snažne online prisutnosti i optimizaciji vaših poslovnih operacija kroz virtualnu asistenciju.
+                </p>
+                <p>
+                    Više detalja o mom iskustvu i uslugama koje nudim možete pronaći na mom LinkedIn profilu:
+                </p>
+                <a href="https://www.linkedin.com/in/lucija-zgela-virtualni-asistent" target="_blank" class="inline-flex items-center px-6 py-3 bg-indigo-50 border border-indigo-300 text-indigo-700 font-semibold rounded-full hover:bg-indigo-100 transition duration-150 shadow-sm">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.131-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    Moj LinkedIn Profil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Cijene Sekcija -->
+    <!-- ID sekcije: #cijene -->
+    <!-- PRIMJENA NOVOG GRADIENTA -->
+    <section id="cijene" class="py-20 sm:py-28 white-to-light-cyan-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-slate-900 text-center">Cijene Usluga</h2>
+            <p class="mt-4 text-xl text-slate-600 text-center max-w-3xl mx-auto">Cijena usluge ovisi o vrsti i obujmu posla te količini unaprijed dostavljenih materijala.</p>
+
+            <div class="mt-12 max-w-lg mx-auto bg-slate-100 rounded-2xl p-8 shadow-sm border border-slate-200">
+                <h3 class="text-xl font-bold text-slate-800">Mogućnosti naplate:</h3>
+                <ul class="mt-4 space-y-3 text-slate-600">
+                    <li><span class="font-semibold text-indigo-700">Paketi usluga:</span> Prilagođeni paketi usluga (npr. tjedne objave, mjesečno vođenje profila).</li>
+                    <li><span class="font-semibold text-indigo-700">Po satu:</span> Za individualiziranu podršku (npr. paket od 5, 10, 20 ili više sati mjesečno).</li>
+                </ul>
+                <div class="mt-6 pt-6 border-t border-slate-300">
+                    <p class="text-slate-800 font-semibold text-lg">Cijena po satu:</p>
+                    <p class="mt-2 text-2xl font-extrabold text-indigo-600">
+                        20 - 35 € / sat
+                    </p>
+                    <p class="mt-1 text-sm text-slate-500">Ovisno o složenosti i vrsti zadatka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Kontakt Sekcija (Call to Action) -->
+    <!-- ID sekcije: #kontakt -->
+    <section id="kontakt" class="py-20 sm:py-28 bg-indigo-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- AŽURIRAN NASLOV -->
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Veselim se suradnji!</h2>
+            <p class="mt-4 text-xl text-indigo-200 max-w-3xl mx-auto">
+                Za suradnju, pitanja ili besplatnu konzultaciju, slobodno me kontaktirajte.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                
+                <!-- GUMB 1: E-MAIL -->
+                <a href="mailto:eira.connect@gmail.com" class="inline-flex items-center px-8 py-4 bg-white text-indigo-600 font-bold rounded-full shadow-2xl hover:bg-indigo-50 transition duration-300 transform hover:scale-105">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26c.38.25.79.37 1.21.37s.83-.12 1.21-.37L21 8m-18 6h18a2 2 0 002-2V6a2 2 0 00-2-2H3a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+                    eira.connect@gmail.com
+                </a>
+
+                <!-- GUMB 2: LINKEDIN -->
+                <a href="https://www.linkedin.com/in/lucija-zgela-virtualni-asistent" target="_blank" class="inline-flex items-center px-8 py-4 bg-indigo-500 text-white font-bold rounded-full shadow-2xl hover:bg-indigo-700 transition duration-300 transform hover:scale-105 border border-white">
+                     <!-- LinkedIn SVG Icon -->
+                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.131-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    LinkedIn Profil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podnožje / Footer -->
+    <footer class="bg-slate-900 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center">
+            <p>&copy; 2025 Eira | Lucija Žgela. Sva prava pridržana.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
